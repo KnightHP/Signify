@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VisionAsset Demo</title>
+    <style>
+      :root{
+        --bg:#0a0f1f;--bg2:#111a35;--panel:rgba(13,20,41,.88);--line:rgba(255,255,255,.08);
+        --text:#edf2ff;--muted:#9fb0da;--accent:#7dd3fc;--accent2:#60a5fa;--accent3:#a78bfa;
+        --success:#34d399;--warning:#fbbf24;--danger:#fb7185;--shadow:0 24px 80px rgba(0,0,0,.35);--r:24px;
+      }
+      *{box-sizing:border-box} body{margin:0;font-family:Avenir Next,Trebuchet MS,Segoe UI,sans-serif;color:var(--text);background:
+        radial-gradient(circle at top left, rgba(96,165,250,.22), transparent 34%),
+        radial-gradient(circle at 85% 10%, rgba(167,139,250,.18), transparent 30%),
+        linear-gradient(145deg,var(--bg),var(--bg2));}
+      a{color:inherit;text-decoration:none}
+      .page{width:min(1240px,calc(100vw - 32px));margin:0 auto;padding:28px 0 48px}
+      .topbar{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
+      .brand{display:flex;align-items:center;gap:14px}.mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent3));box-shadow:0 12px 30px rgba(96,165,250,.35)}
+      .brand strong{display:block;font-size:1.1rem}.brand span{color:var(--muted);font-size:.9rem}
+      .nav{display:flex;gap:10px;flex-wrap:wrap}.nav button,.nav a,.button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);padding:11px 16px;border-radius:999px;cursor:pointer}
+      .nav button.active,.button.primary{background:linear-gradient(135deg,var(--accent2),var(--accent3));border-color:transparent}
+      .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(18px);padding:24px}
+      .hero,.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+      .eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700}
+      h1{font-size:clamp(2.4rem,4.5vw,4.7rem);max-width:11ch;line-height:1.04;margin:.35rem 0 0}
+      h2{font-size:clamp(1.5rem,2.5vw,2.3rem);line-height:1.05;margin:.2rem 0 0}
+      p.lead{color:var(--muted);line-height:1.7;max-width:62ch;font-size:1.02rem}
+      .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+      .stat,.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px}
+      .stat span,.mini,.muted{color:var(--muted)} .stat strong{display:block;font-size:1.8rem;margin-top:8px}
+      .section{margin-top:18px}.divider{height:1px;background:var(--line);margin:18px 0}
+      .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03);font-size:.82rem}
+      .pill.success{color:#bbf7d0;border-color:rgba(52,211,153,.28)} .pill.warning{color:#fde68a;border-color:rgba(251,191,36,.28)} .pill.danger{color:#fecdd3;border-color:rgba(251,113,133,.28)}
+      .field{display:flex;flex-direction:column;gap:7px}.field label{color:var(--muted);font-size:.92rem}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:rgba(6,10,24,.75);color:var(--text);border-radius:14px;padding:12px 14px;outline:none}
+      .field textarea{min-height:102px;resize:vertical}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+      .notice{margin-top:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted)}
+      .notice.success{border-color:rgba(52,211,153,.3);color:#bbf7d0}.notice.error{border-color:rgba(251,113,133,.35);color:#fecdd3}
+      .tabs{display:none}.tabs.active{display:block}.gridcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+      .card h3{margin:.5rem 0 0}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.table-wrap{overflow:auto;border-radius:20px;border:1px solid var(--line)}
+      table{width:100%;border-collapse:collapse;min-width:900px;background:rgba(4,8,19,.25)} th,td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;vertical-align:top}
+      th{color:#dbeafe;font-size:.88rem;text-transform:uppercase;letter-spacing:.08em}.btnrow{display:flex;flex-wrap:wrap;gap:10px}.camera{border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.04);min-height:280px;display:grid;place-items:center;color:var(--muted);margin-top:12px}
+      .small{font-size:.86rem;color:var(--muted)}
+      @media (max-width:960px){.hero,.grid,.grid2,.row{grid-template-columns:1fr}.page{width:min(100vw - 20px,1240px);padding-top:18px}.topbar{align-items:flex-start;flex-direction:column}}
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="topbar">
+        <div class="brand">
+          <div class="mark"></div>
+          <div><strong>VisionAsset Demo</strong><span>Browser-only preview of kiosk, enrollment, and admin flows</span></div>
+        </div>
+        <div class="nav">
+          <button data-tab="home" class="active">Home</button>
+          <button data-tab="kiosk">Kiosk</button>
+          <button data-tab="register">Enroll</button>
+          <button data-tab="admin">Admin</button>
+        </div>
+      </div>
+
+      <section id="home" class="tabs active">
+        <div class="hero">
+          <div class="panel">
+            <div class="eyebrow">Inventory vending system</div>
+            <h1>From face scan to issued asset, in one flow.</h1>
+            <p class="lead">This is a self-contained browser demo of the HTML frontend. The real FastAPI backend is running in the background, and this page mirrors the kiosk, face enrollment, and admin experience so you can see the UI now.</p>
+            <div class="btnrow">
+              <button class="button primary" data-tab="kiosk">Open kiosk</button>
+              <button class="button" data-tab="register">Open enrollment</button>
+              <button class="button" data-tab="admin">Open admin</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Seeded demo data</div>
+            <div class="stats" id="summary"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="register" class="tabs">
+        <div class="grid">
+          <div class="panel">
+            <div class="eyebrow">Employee setup</div>
+            <h2>Enroll a face</h2>
+            <p class="lead">Log in with a seeded employee code, then press capture to save the face image placeholder for that employee.</p>
+            <div class="divider"></div>
+            <form id="loginForm" class="row">
+              <div class="field"><label>Employee code</label><input id="employeeCode" value="EMP-1001" /></div>
+              <div class="field"><label>Password</label><input id="employeePassword" type="password" value="demo123" /></div>
+              <button class="button primary" style="grid-column:1/-1" type="submit">Verify employee</button>
+            </form>
+            <div class="notice" id="loginNotice">Demo password: <strong>demo123</strong></div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Camera</div>
+            <h2>Capture and save</h2>
+            <div class="camera">Camera preview placeholder</div>
+            <div class="btnrow" style="margin-top:12px">
+              <button class="button primary" id="mockCapture">Capture frame</button>
+              <button class="button" id="resetCapture">Reset</button>
+            </div>
+            <div class="notice" id="captureNotice">No employee verified yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="kiosk" class="tabs">
+        <div class="grid">
+          <div class="panel">
+            <div class="eyebrow">Kiosk login</div>
+            <h2>Identify employee</h2>
+            <p class="lead">This demo simulates the face scan step and then unlocks the asset catalog.</p>
+            <div class="camera">Camera / face scan placeholder</div>
+            <div class="btnrow" style="margin-top:12px">
+              <button class="button primary" id="simulateScan">Simulate face scan</button>
+              <button class="button" id="clearScan">Clear</button>
+            </div>
+            <div class="notice" id="scanNotice">Waiting for a face scan.</div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Session</div>
+            <h2 id="recognizedName">No employee recognized yet.</h2>
+            <p class="small" id="recognizedMeta">Use the face scan to unlock the catalog.</p>
+            <div class="stats">
+              <div class="stat"><span>Total assets</span><strong id="assetCount">0</strong></div>
+              <div class="stat"><span>In stock</span><strong id="stockCount">0</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel section">
+          <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap">
+            <div>
+              <div class="eyebrow">Catalog</div>
+              <h2>Request items</h2>
+            </div>
+            <button class="button primary" id="checkoutBtn">Submit checkout</button>
+          </div>
+          <div id="catalog" class="gridcards section"></div>
+        </div>
+      </section>
+
+      <section id="admin" class="tabs">
+        <div class="grid">
+          <div class="panel">
+            <div class="eyebrow">Admin access</div>
+            <h2>Manage inventory</h2>
+            <p class="lead">This demo uses a simple admin login so the UI can show editing, restocking, and audit history without any extra setup.</p>
+            <div class="divider"></div>
+            <form id="adminLoginForm" class="row">
+              <div class="field"><label>Username</label><input id="adminUser" value="admin" /></div>
+              <div class="field"><label>Password</label><input id="adminPass" type="password" value="admin123" /></div>
+              <button class="button primary" style="grid-column:1/-1" type="submit">Login</button>
+            </form>
+            <div class="notice" id="adminNotice">Demo credentials: <strong>admin / admin123</strong></div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Quick stats</div>
+            <div class="stats" id="adminStats"></div>
+          </div>
+        </div>
+
+        <div class="panel section">
+          <div class="eyebrow">Inventory</div>
+          <h2>Edit stock levels</h2>
+          <div class="table-wrap section">
+            <table>
+              <thead><tr><th>Asset</th><th>Total</th><th>Available</th><th>Reserved</th><th>Reorder</th><th>Action</th></tr></thead>
+              <tbody id="inventoryRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid2 section">
+          <div class="panel">
+            <div class="eyebrow">New asset</div>
+            <h2>Add catalog item</h2>
+            <form id="assetForm" class="section">
+              <div class="row">
+                <div class="field"><label>SKU</label><input id="assetSku" placeholder="ACC-NEW-001" /></div>
+                <div class="field"><label>Name</label><input id="assetName" placeholder="New asset" /></div>
+              </div>
+              <div class="row">
+                <div class="field"><label>Category</label><input id="assetCategory" placeholder="Accessories" /></div>
+                <div class="field"><label>Checkout days</label><input id="assetDays" type="number" value="7" /></div>
+              </div>
+              <div class="field"><label>Description</label><textarea id="assetDescription" placeholder="Describe the asset"></textarea></div>
+              <div class="row">
+                <div class="field"><label>Initial stock</label><input id="assetStock" type="number" value="0" /></div>
+                <div class="field"><label>Model number</label><input id="assetModel" placeholder="MN-100" /></div>
+              </div>
+              <button class="button primary" type="submit">Create asset</button>
+            </form>
+            <div class="notice" id="assetNotice">Creating an asset also adds inventory.</div>
+          </div>
+          <div class="panel">
+            <div class="eyebrow">Transactions</div>
+            <h2>Who took what</h2>
+            <div class="table-wrap section">
+              <table>
+                <thead><tr><th>Txn</th><th>Employee</th><th>Status</th><th>Items</th><th>Time</th></tr></thead>
+                <tbody id="txnRows"></tbody>
+              </table>
+            </div>
+            <div class="divider"></div>
+            <div class="eyebrow">Audit</div>
+            <div class="table-wrap section">
+              <table>
+                <thead><tr><th>Action</th><th>Message</th></tr></thead>
+                <tbody id="auditRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const employees = [
+        { employee_code: "ADMIN-001", full_name: "Aarav Mehta", department: "Administration" },
+        { employee_code: "EMP-1001", full_name: "Nisha Rao", department: "Engineering" },
+        { employee_code: "EMP-1002", full_name: "Rahul Sharma", department: "Design" },
+        { employee_code: "EMP-1003", full_name: "Priya Kapoor", department: "Support" },
+      ];
+      const assets = [
+        { sku: "ACC-HEAD-001", name: "Wireless Headphones", category: "Accessories", qty: 12, avail: 9, reserved: 1, reorder: 4, days: 7 },
+        { sku: "ACC-EAR-001", name: "True Wireless Earphones", category: "Accessories", qty: 30, avail: 24, reserved: 2, reorder: 10, days: 5 },
+        { sku: "ACC-MOU-001", name: "Wireless Mouse", category: "Accessories", qty: 20, avail: 16, reserved: 1, reorder: 8, days: 14 },
+        { sku: "ACC-KBD-001", name: "Mechanical Keyboard", category: "Accessories", qty: 14, avail: 11, reserved: 0, reorder: 5, days: 14 },
+        { sku: "ACC-WEB-001", name: "1080p Webcam", category: "Accessories", qty: 10, avail: 8, reserved: 1, reorder: 4, days: 10 },
+        { sku: "LAP-THK-001", name: "ThinkPad T14 Laptop", category: "Laptops", qty: 8, avail: 6, reserved: 1, reorder: 3, days: 30 },
+        { sku: "LAP-DLL-001", name: "Dell Latitude Laptop", category: "Laptops", qty: 7, avail: 5, reserved: 1, reorder: 3, days: 30 },
+        { sku: "ACC-USB-001", name: "USB-C Dock", category: "Accessories", qty: 6, avail: 4, reserved: 1, reorder: 2, days: 14 },
+        { sku: "ACC-HUB-001", name: "HDMI Adapter", category: "Accessories", qty: 18, avail: 14, reserved: 2, reorder: 6, days: 14 },
+        { sku: "ACC-CHG-001", name: "65W USB-C Charger", category: "Accessories", qty: 25, avail: 21, reserved: 0, reorder: 10, days: 14 },
+      ];
+      const txns = [
+        { num: "TXN-10001", emp: "Nisha Rao", status: "fulfilled", items: "Wireless Mouse x1, USB-C Dock x1", time: "Today" },
+        { num: "TXN-10002", emp: "Rahul Sharma", status: "fulfilled", items: "Wireless Headphones x1", time: "Today" },
+        { num: "TXN-10003", emp: "Priya Kapoor", status: "fulfilled", items: "Earphones x1, Charger x1", time: "Today" },
+        { num: "TXN-10004", emp: "Nisha Rao", status: "fulfilled", items: "ThinkPad T14 Laptop x1", time: "Today" },
+      ];
+      const audit = [
+        { action: "asset_issued", message: "Issued mouse and dock to EMP-1001." },
+        { action: "asset_issued", message: "Issued laptop to EMP-1001." },
+        { action: "inventory_seeded", message: "Loaded demo assets, inventory counts, and sample employee issue records." },
+      ];
+      const state = {
+        recognized: null,
+        loggedInEmployee: null,
+        isAdmin: false,
+      };
+      const $ = (id) => document.getElementById(id);
+      const money = (n) => String(n);
+      const renderSummary = () => {
+        $("summary").innerHTML = [
+          ["Assets", assets.length],
+          ["Inventory rows", assets.length],
+          ["Employees", employees.length],
+          ["Transactions", txns.length],
+        ].map(([label, value]) => `<div class="stat"><span>${label}</span><strong>${value}</strong></div>`).join("");
+      };
+      const renderStats = () => {
+        $("adminStats").innerHTML = [
+          ["Assets", assets.length],
+          ["Inventory", assets.length],
+          ["Transactions", txns.length],
+          ["Audit logs", audit.length],
+        ].map(([label, value]) => `<div class="stat"><span>${label}</span><strong>${value}</strong></div>`).join("");
+      };
+      const renderCatalog = () => {
+        $("catalog").innerHTML = assets.map((a, i) => `
+          <div class="card">
+            <div class="chips">
+              <span class="chip ${a.avail <= a.reorder ? 'danger' : a.avail <= 3 ? 'warning' : 'success'}">${a.avail} available</span>
+              <span class="chip">${a.category}</span>
+            </div>
+            <h3>${a.name}</h3>
+            <p class="muted">SKU ${a.sku} - Limit ${a.days} days</p>
+            <div class="field" style="margin-top:10px"><label>Quantity</label><input type="number" min="0" max="${a.avail}" value="0" data-qty="${i}" /></div>
+          </div>
+        `).join("");
+      };
+      const renderInventory = () => {
+        $("inventoryRows").innerHTML = assets.map((a, i) => `
+          <tr>
+            <td><strong>${a.name}</strong><div class="small">${a.sku}</div></td>
+            <td><input class="table-input" data-field="qty" data-i="${i}" type="number" value="${a.qty}" /></td>
+            <td><input class="table-input" data-field="avail" data-i="${i}" type="number" value="${a.avail}" /></td>
+            <td><input class="table-input" data-field="reserved" data-i="${i}" type="number" value="${a.reserved}" /></td>
+            <td><input class="table-input" data-field="reorder" data-i="${i}" type="number" value="${a.reorder}" /></td>
+            <td><button class="button" data-save="${i}">Save</button></td>
+          </tr>
+        `).join("");
+        document.querySelectorAll("[data-save]").forEach((btn) => btn.onclick = () => {
+          const i = Number(btn.dataset.save);
+          assets[i].qty = Number(document.querySelector(`[data-field="qty"][data-i="${i}"]`).value);
+          assets[i].avail = Number(document.querySelector(`[data-field="avail"][data-i="${i}"]`).value);
+          assets[i].reserved = Number(document.querySelector(`[data-field="reserved"][data-i="${i}"]`).value);
+          assets[i].reorder = Number(document.querySelector(`[data-field="reorder"][data-i="${i}"]`).value);
+          $("adminNotice").className = "notice success";
+          $("adminNotice").textContent = `Saved ${assets[i].name}.`;
+          renderStats();
+          renderSummary();
+          renderCatalog();
+        });
+      };
+      const renderTxns = () => {
+        $("txnRows").innerHTML = txns.map(t => `<tr><td>${t.num}</td><td>${t.emp}</td><td>${t.status}</td><td>${t.items}</td><td>${t.time}</td></tr>`).join("");
+        $("auditRows").innerHTML = audit.map(a => `<tr><td>${a.action}</td><td>${a.message}</td></tr>`).join("");
+      };
+      const showTab = (tab) => {
+        document.querySelectorAll(".tabs").forEach(x => x.classList.remove("active"));
+        document.querySelectorAll("[data-tab]").forEach(x => x.classList.remove("active"));
+        $(tab).classList.add("active");
+        document.querySelectorAll(`[data-tab="${tab}"]`).forEach(x => x.classList.add("active"));
+      };
+      document.querySelectorAll("[data-tab]").forEach(btn => btn.onclick = () => showTab(btn.dataset.tab));
+      $("loginForm").onsubmit = (e) => {
+        e.preventDefault();
+        const code = $("employeeCode").value.trim();
+        const pass = $("employeePassword").value.trim();
+        const emp = employees.find(x => x.employee_code === code);
+        if (emp && pass === "demo123") {
+          state.loggedInEmployee = emp;
+          $("loginNotice").className = "notice success";
+          $("loginNotice").textContent = `Verified ${emp.full_name}. You can now capture and save the face image.`;
+        } else {
+          $("loginNotice").className = "notice error";
+          $("loginNotice").textContent = "Invalid employee credentials.";
+        }
+      };
+      $("mockCapture").onclick = () => {
+        if (!state.loggedInEmployee) return $("captureNotice").className = "notice error", $("captureNotice").textContent = "Please verify the employee first.";
+        $("captureNotice").className = "notice success";
+        $("captureNotice").textContent = `Face saved for ${state.loggedInEmployee.full_name}.`;
+      };
+      $("resetCapture").onclick = () => $("captureNotice").textContent = "No employee verified yet.";
+      $("simulateScan").onclick = () => {
+        state.recognized = employees[1];
+        $("recognizedName").innerHTML = `Welcome back, <strong>${state.recognized.full_name}</strong>`;
+        $("recognizedMeta").textContent = `${state.recognized.department} - ${state.recognized.employee_code}`;
+        $("scanNotice").className = "notice success";
+        $("scanNotice").textContent = "Employee recognized. Select the items below.";
+      };
+      $("clearScan").onclick = () => {
+        state.recognized = null;
+        $("recognizedName").textContent = "No employee recognized yet.";
+        $("recognizedMeta").textContent = "Use the face scan to unlock the catalog.";
+        $("scanNotice").className = "notice";
+        $("scanNotice").textContent = "Waiting for a face scan.";
+      };
+      $("checkoutBtn").onclick = () => {
+        if (!state.recognized) return $("scanNotice").className = "notice error", $("scanNotice").textContent = "Scan an employee face first.";
+        const items = [...document.querySelectorAll("[data-qty]")].map((el, i) => ({ name: assets[i].name, qty: Number(el.value || 0) })).filter(x => x.qty > 0);
+        if (!items.length) return $("scanNotice").className = "notice error", $("scanNotice").textContent = "Select at least one item.";
+        $("scanNotice").className = "notice success";
+        $("scanNotice").textContent = `Checkout completed for ${state.recognized.full_name}.`;
+        txns.unshift({ num: `TXN-${Math.floor(10000 + Math.random() * 89999)}`, emp: state.recognized.full_name, status: "completed", items: items.map(x => `${x.name} x${x.qty}`).join(", "), time: "Just now" });
+        renderTxns();
+      };
+      $("adminLoginForm").onsubmit = (e) => {
+        e.preventDefault();
+        if ($("adminUser").value.trim() === "admin" && $("adminPass").value.trim() === "admin123") {
+          $("adminNotice").className = "notice success";
+          $("adminNotice").textContent = "Admin verified. You can edit inventory now.";
+          state.isAdmin = true;
+        } else {
+          $("adminNotice").className = "notice error";
+          $("adminNotice").textContent = "Invalid admin credentials.";
+        }
+      };
+      $("assetForm").onsubmit = (e) => {
+        e.preventDefault();
+        const sku = $("assetSku").value.trim();
+        const name = $("assetName").value.trim();
+        const category = $("assetCategory").value.trim();
+        if (!sku || !name || !category) return $("assetNotice").className = "notice error", $("assetNotice").textContent = "SKU, name, and category are required.";
+        const stock = Number($("assetStock").value || 0);
+        assets.push({ sku, name, category, qty: stock, avail: stock, reserved: 0, reorder: Math.max(1, Math.floor(stock/4)), days: Number($("assetDays").value || 7) });
+        $("assetNotice").className = "notice success";
+        $("assetNotice").textContent = "Asset created and inventory initialized.";
+        renderSummary(); renderStats(); renderCatalog(); renderInventory();
+      };
+      renderSummary(); renderStats(); renderCatalog(); renderInventory(); renderTxns();
+    </script>
+  </body>
+</html>
